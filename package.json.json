@@ -1,0 +1,73 @@
+{
+  "name": "futuristic-ai-saas-starter-kit",
+  "version": "1.0.0",
+  "description": "Premium AI SaaS Platform Starter Kit Template",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "css:dev": "tailwindcss -i ./assets/scss/main.scss -o ./assets/css/main.css --watch",
+    "css:build": "tailwindcss -i ./assets/scss/main.scss -o ./assets/css/main.css --minify",
+    "js:build": "esbuild ./assets/js/app.js --bundle --minify --sourcemap --outfile=./assets/js/app.min.js",
+    "optimize:images": "node ./build/scripts/optimize.js",
+    "lint": "eslint ./assets/js/**/*.js",
+    "format": "prettier --write \"./**/*.{html,js,css,scss,json}\"",
+    "prepare": "husky install"
+  },
+  "keywords": [
+    "ai-saas",
+    "dashboard-template",
+    "ai-tools",
+    "starter-kit",
+    "theme-template"
+  ],
+  "author": "Your Company",
+  "license": "MIT",
+  "devDependencies": {
+    "@tailwindcss/aspect-ratio": "^0.4.2",
+    "@tailwindcss/forms": "^0.5.7",
+    "@tailwindcss/typography": "^0.5.10",
+    "autoprefixer": "^10.4.16",
+    "cssnano": "^6.0.2",
+    "esbuild": "^0.19.8",
+    "eslint": "^8.55.0",
+    "husky": "^8.0.3",
+    "imagemin": "^8.0.1",
+    "imagemin-mozjpeg": "^10.0.0",
+    "imagemin-pngquant": "^9.0.2",
+    "imagemin-svgo": "^10.0.1",
+    "lint-staged": "^15.2.0",
+    "postcss": "^8.4.32",
+    "postcss-import": "^15.1.0",
+    "postcss-nested": "^6.0.1",
+    "postcss-preset-env": "^9.3.0",
+    "prettier": "^3.1.0",
+    "prettier-plugin-tailwindcss": "^0.5.9",
+    "tailwindcss": "^3.3.6",
+    "vite": "^5.0.8"
+  },
+  "dependencies": {
+    "alpinejs": "^3.13.2",
+    "chart.js": "^4.4.1",
+    "flatpickr": "^4.6.13",
+    "simplebar": "^6.2.5"
+  },
+  "lint-staged": {
+    "*.js": "eslint --cache --fix",
+    "*.{html,js,css,scss,json}": "prettier --write"
+  }
+}
+,{
+  "name": "ai-saas-project",
+  "version": "1.0.0",
+  "description": "My AI SaaS Project",
+  "main": "index.js",
+  "scripts": {
+    "start": "browser-sync start --server --files '*.html, css/*.css, *.json' & sass --watch scss:css"
+  },
+  "devDependencies": {
+    "browser-sync": "^3.0.0",
+    "sass": "^1.70.0"
+  }
+}

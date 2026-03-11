@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en" class="dark" x-data="dashboard()">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Futuristic AI SaaS Platform Dashboard">
+    <title>Dashboard | AI SaaS Platform</title>
+    
+    <!-- Local Assets -->
+    <link rel="stylesheet" href="../assets/css/main.min.css">
+    <link rel="stylesheet" href="../assets/vendor/font-awesome/css/all.min.css">
+    <link rel="stylesheet" href="../assets/fonts/inter/font-face.css">
+    
+    <!-- Preload Critical Assets -->
+    <link rel="preload" href="../assets/js/modules/dashboard.js" as="script">
+    <link rel="preload" href="../assets/js/components/chart.js" as="script">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="../assets/images/logo.svg">
+    
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#6366f1" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+</head>
+<body class="gradient-bg min-h-screen" x-init="init()">
+    
+    <!-- Navigation Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-panel py-4 px-6" 
+            role="banner" 
+            aria-label="Main navigation">
+        <!-- Include header component -->
+        <!-- Common header structure with logo, nav, theme toggle -->
+    </header>
+    
+    <!-- Sidebar -->
+    <aside class="fixed left-0 top-0 h-full w-64 glass-panel z-40 pt-20 hidden lg:block" 
+           role="navigation" 
+           aria-label="Dashboard navigation">
+        <!-- Include sidebar component -->
+        <!-- Dashboard menu with active states -->
+    </aside>
+    
+    <!-- Main Content -->
+    <main class="lg:ml-64 pt-24 px-4 md:px-6" role="main">
+        <div class="max-w-7xl mx-auto">
+            
+            <!-- Page Header -->
+            <div class="mb-8">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center">
+                    <div>
+                        <h1 class="text-3xl font-bold mb-2">Welcome back, <span x-text="user?.name || 'User'"></span> 👋</h1>
+                        <p class="text-gray-500 dark:text-gray-400">Here's what's happening with your AI tools today.</p>
+                    </div>
+                    
+                    <!-- Quick Actions -->
+                    <div class="flex items-center space-x-4 mt-4 md:mt-0">
+                        <div class="glass-panel px-4 py-2 rounded-lg">
+                            <div class="text-sm text-gray-500 dark:text-gray-400">Credits</div>
+                            <div class="font-bold gradient-text" x-text="user?.credits || '0'"></div>
+                        </div>
+                        <a href="../html/billing.html" class="px-4 py-2 gradient-primary text-white rounded-lg hover:opacity-90 transition">
+                            <i class="fas fa-plus mr-2"></i> Add Credits
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Stats Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <!-- Stat Card Component -->
+                <div class="glass-panel rounded-2xl p-6" role="region" aria-label="AI Tasks Today">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <div class="text-2xl font-bold" x-text="stats.tasksToday"></div>
+                            <div class="text-gray-500 dark:text-gray-400">AI Tasks Today</div>
+                        </div>
+                        <div class="w-12 h-12 rounded-lg gradient-primary flex items-center justify-center" 
+                             aria-hidden="true">
+                            <i class="fas fa-bolt text-white"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- More stat cards -->
+            </div>
+            
+            <!-- AI Tools Grid -->
+            <section aria-labelledby="ai-tools-heading">
+                <h2 id="ai-tools-heading" class="text-2xl font-bold mb-6">Your AI Tools</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    
+                    <!-- AI Chat Tool -->
+                    <a href="../html/ai-tools/chat.html" 
+                       class="glass-panel rounded-2xl p-6 hover:shadow-glow transition-all cursor-pointer block"
+                       aria-label="AI Chat Assistant tool">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-xl gradient-primary flex items-center justify-center">
+                                <i class="fas fa-comments text-xl text-white"></i>
+                            </div>
+                            <span class="text-xs glass-panel px-2 py-1 rounded">Popular</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">AI Chat Assistant</h3>
+                        <p class="text-gray-500 dark:text-gray-400 mb-4">
+                            Chat with advanced AI models including AI Model A, AI Model B, and Gemini.
+                        </p>
+                    </a>
+                    
+                    <!-- More AI tools -->
+                </div>
+            </section>
+            
+            <!-- Recent Activity -->
+            <section class="mt-12" aria-labelledby="recent-activity-heading">
+                <h2 id="recent-activity-heading" class="text-2xl font-bold mb-6">Recent Activity</h2>
+                <div class="glass-panel rounded-2xl p-6">
+                    <!-- Activity table component -->
+                </div>
+            </section>
+            
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="lg:ml-64 mt-12 px-4 md:px-6 py-8 border-t border-gray-200 dark:border-gray-800" 
+            role="contentinfo">
+        <div class="max-w-7xl mx-auto">
+            <!-- Footer content -->
+        </div>
+    </footer>
+    
+    <!-- JavaScript -->
+    <script defer src="../assets/js/vendor/alpine.js"></script>
+    <script type="module" src="../assets/js/app.js"></script>
+    <script type="module" src="../assets/js/modules/dashboard.js"></script>
+    
+    <!-- Lazy load charts -->
+    <script>
+        if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        import('../assets/js/components/chart.js');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            });
+            
+            observer.observe(document.querySelector('[data-chart]'));
+        }
+    </script>
+</body>
+</html>
